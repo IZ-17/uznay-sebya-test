@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#7557E8">
+  <title>Узнай себя — психологический тест</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f6f4fc;
+      color: #242238;
+      min-height: 100vh;
+      padding: 24px 16px;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 720px;
+      margin: 40px auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 24px;
+      padding: 36px;
+      box-shadow: 0 12px 40px rgba(55, 40, 100, 0.07);
+    }
+
+    .logo {
+      display: inline-block;
+      color: #7557e8;
+      background: #f0ecff;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    h1 {
+      font-size: 36px;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    h2 {
+      font-size: 25px;
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    .description {
+      color: #777489;
+      line-height: 1.7;
+      font-size: 16px;
+      margin-bottom: 28px;
+    }
+
+    .features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 30px;
+    }
+
+    .feature {
+      background: #f5f2ff;
+      color: #684bd0;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .primary-btn {
+      border: none;
+      background: #7557e8;
+      color: white;
+      padding: 16px 25px;
+      border-radius: 13px;
+      font-weight: bold;
+      transition: 0.2s;
+    }
+
+    .primary-btn:hover {
+      background: #6243d2;
+      transform: translateY(-1px);
+    }
+
+    .secondary-btn {
+      background: #f1eff7;
+      color: #514c65;
+      border: none;
+      padding: 15px 22px;
+      border-radius: 13px;
+      font-weight: bold;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #89869b;
+      font-size: 14px;
+      margin-bottom: 13px;
+    }
+
+    .progress {
+      width: 100%;
+      height: 8px;
+      background: #eeeaf8;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 32px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      background: #7557e8;
+      border-radius: 20px;
+      transition: width 0.3s;
+    }
+
+    .question-number {
+      color: #7557e8;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+
+    .answers {
+      display: grid;
+      gap: 12px;
+      margin-top: 25px;
+    }
+
+    .answer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 17px;
+      background: white;
+      border: 1.5px solid #e9e6f1;
+      border-radius: 14px;
+      text-align: left;
+      color: #343147;
+      line-height: 1.5;
+      transition: 0.2s;
+    }
+
+    .answer:hover {
+      border-color: #a18bea;
+      background: #faf9ff;
+    }
+
+    .answer.selected {
+      border-color: #7557e8;
+      background: #f4f0ff;
+    }
+
+    .answer-letter {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: #f0edf7;
+      color: #7557e8;
+      font-weight: bold;
+    }
+
+    .answer.selected .answer-letter {
+      background: #7557e8;
+      color: white;
+    }
+
+    .navigation {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .navigation button {
+      flex: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .result-label {
+      color: #7557e8;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 9px;
+    }
+
+    .result-section {
+      padding: 22px;
+      border: 1px solid #eeeaf6;
+      border-radius: 17px;
+      margin-top: 17px;
+    }
+
+    .result-section h3 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .result-section p {
+      color: #777489;
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    .result-section ul {
+      margin: 12px 0 0 20px;
+      color: #777489;
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .result-tag {
+      display: inline-block;
+      background: #f0ecff;
+      color: #684bd0;
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: bold;
+      margin: 5px 5px 5px 0;
+    }
+
+    .notice {
+      margin-top: 22px;
+      padding: 16px;
+      border-radius: 13px;
+      background: #f7f6fa;
+      color: #858196;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .result-actions {
+      margin-top: 25px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+
+      .container {
+        margin: 12px auto;
+      }
+
+      .card {
+        padding: 23px 19px;
+        border-radius: 19px;
+      }
+
+      h1 {
+        font-size: 29px;
+      }
+
+      h2 {
+        font-size: 22px;
+      }
+
+      .answer {
+        padding: 14px 12px;
+        font-size: 14px;
+      }
+
+      .navigation button {
+        padding: 14px 10px;
+        font-size: 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- Главная страница -->
+    <section class="card" id="startScreen">
+      <div class="logo">✦ УЗНАЙ СЕБЯ</div>
+
+      <h1>Насколько хорошо ты знаешь себя?</h1>
+
+      <p class="description">
+        Ответь на вопросы о повседневных ситуациях, общении с людьми
+        и поведении в спорах. В конце ты получишь свой психологический
+        портрет и узнаешь немного больше о себе.
+      </p>
+
+      <div class="features">
+        <span class="feature">20 вопросов</span>
+        <span class="feature">2–3 минуты</span>
+        <span class="feature">Без правильных ответов</span>
+      </div>
+
+      <button class="primary-btn" onclick="startTest()">
+        Начать тест →
+      </button>
+    </section>
+
+    <!-- Страница вопросов -->
+    <section class="card hidden" id="quizScreen">
+      <div class="top-line">
+        <span>Твой тест</span>
+        <span id="questionCounter">Вопрос 1 из 20</span>
+      </div>
+
+      <div class="progress">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="question-number" id="questionCategory">
+        ТЕМПЕРАМЕНТ
+      </div>
+
+      <h2 id="questionText"></h2>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="navigation">
+        <button class="secondary-btn" id="backBtn" onclick="previousQuestion()">
+          ← Назад
+        </button>
+
+        <button class="primary-btn" id="nextBtn" onclick="nextQuestion()" disabled>
+          Далее →
+        </button>
+      </div>
+    </section>
+
+    <!-- Страница результатов -->
+    <section class="card hidden" id="resultScreen">
+      <div class="logo">✦ ТВОЙ РЕЗУЛЬТАТ</div>
+
+      <div class="result-label">ПСИХОЛОГИЧЕСКИЙ ПОРТРЕТ</div>
+      <h1>Вот что мы узнали о тебе</h1>
+
+      <div id="resultContent"></div>
+
+      <div class="notice">
+        Этот тест является ознакомительным авторским опросником,
+        а не профессиональной психологической диагностикой.
+        Его результаты помогают поразмышлять о своих привычках
+        и особенностях поведения, но не определяют твою личность полностью.
+      </div>
+
+      <div class="result-actions">
+        <button class="primary-btn" onclick="restartTest()">
+          Пройти заново
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+<script>
+const questions = [
+
+  // 1–7. ТЕМПЕРАМЕНТ
+
+  {
+    category: "Темперамент",
+    text: "Ты приходишь в новую компанию, где почти никого не знаешь. Как обычно себя ведёшь?",
+    options: [
+      { text: "Сам начинаю знакомиться и общаться.", score: "sanguine" },
+      { text: "Быстро включаюсь в общение и могу стать самым активным.", score: "choleric" },
+      { text: "Сначала присматриваюсь и привыкаю к людям.", score: "phlegmatic" },
+      { text: "Чувствую себя немного неловко и долго привыкаю.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Друг внезапно отменил ваши планы. Что будешь делать?",
+    options: [
+      { text: "Найду другое занятие и не буду долго расстраиваться.", score: "sanguine" },
+      { text: "Могу разозлиться, особенно если это происходит постоянно.", score: "choleric" },
+      { text: "Спокойно приму ситуацию и займусь своими делами.", score: "phlegmatic" },
+      { text: "Расстроюсь и ещё долго буду об этом думать.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Когда у тебя появляется интересная идея, что обычно происходит?",
+    options: [
+      { text: "Сразу хочу поделиться ею с окружающими.", score: "sanguine" },
+      { text: "Хочу немедленно приступить к делу.", score: "choleric" },
+      { text: "Сначала спокойно обдумываю, стоит ли её реализовывать.", score: "phlegmatic" },
+      { text: "Долго представляю, как всё может получиться.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Как ты обычно ведёшь себя, когда нужно быстро принять решение?",
+    options: [
+      { text: "Быстро решаю и не боюсь попробовать.", score: "sanguine" },
+      { text: "Принимаю решение сразу и уверенно.", score: "choleric" },
+      { text: "Предпочитаю не торопиться.", score: "phlegmatic" },
+      { text: "Могу долго сомневаться и всё перепроверять.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Ты готовишься к важному событию. Как себя чувствуешь?",
+    options: [
+      { text: "В основном воодушевлён и настроен позитивно.", score: "sanguine" },
+      { text: "Полон энергии и хочу, чтобы всё прошло идеально.", score: "choleric" },
+      { text: "Спокоен, если заранее всё подготовил.", score: "phlegmatic" },
+      { text: "Немного волнуюсь и переживаю о мелочах.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Если планы на день неожиданно меняются, как реагируешь?",
+    options: [
+      { text: "Легко подстраиваюсь и нахожу что-то интересное.", score: "sanguine" },
+      { text: "Могу раздражаться, если всё идёт не по моему плану.", score: "choleric" },
+      { text: "Спокойно принимаю изменения.", score: "phlegmatic" },
+      { text: "Мне нужно время, чтобы привыкнуть к новым планам.", score: "melancholic" }
+    ]
+  },
+  {
+    category: "Темперамент",
+    text: "Как ты обычно чувствуешь себя после насыщенного дня с людьми?",
+    options: [
+      { text: "Получаю заряд энергии от общения.", score: "sanguine" },
+      { text: "Чувствую себя активным и готовым продолжать.", score: "choleric" },
+      { text: "Хочу немного отдохнуть в спокойной обстановке.", score: "phlegmatic" },
+      { text: "Чувствую усталость и хочу побыть наедине с собой.", score: "melancholic" }
+    ]
+  },
+
+  // 8–13. ХАРАКТЕР
+
+  {
+    category: "Характер",
+    text: "В вашей группе никто не хочет организовывать общий проект. Что сделаешь?",
+    options: [
+      { text: "Предложу план и возьму организацию на себя.", score: "leader" },
+      { text: "Попробую всех разговорить и объединить.", score: "social" },
+      { text: "Сначала разберусь в задаче и предложу продуманный план.", score: "analytical" },
+      { text: "Сосредоточусь на своей части и буду работать самостоятельно.", score: "independent" }
+    ]
+  },
+  {
+    category: "Характер",
+    text: "Тебе поручили незнакомое задание. С чего начнёшь?",
+    options: [
+      { text: "Сразу попробую разобраться на практике.", score: "leader" },
+      { text: "Обсужу задание с кем-нибудь, чтобы обменяться идеями.", score: "social" },
+      { text: "Внимательно изучу условия и составлю план.", score: "analytical" },
+      { text: "Самостоятельно найду информацию и выполню задание.", score: "independent" }
+    ]
+  },
+  {
+    category: "Характер",
+    text: "Как ты обычно ведёшь себя, если в компании возникла неловкая пауза?",
+    options: [
+      { text: "Сам начинаю новую тему для разговора.", score: "leader" },
+      { text: "Стараюсь пошутить или поддержать общение.", score: "social" },
+      { text: "Спокойно жду, пока разговор продолжится.", score: "balanced" },
+      { text: "Не переживаю из-за тишины и могу заниматься своими делами.", score: "independent" }
+    ]
+  },
+  {
+    category: "Характер",
+    text: "Ты заметил, что в общем задании допущена ошибка. Как поступишь?",
+    options: [
+      { text: "Сразу предложу исправить её и распределить задачи.", score: "leader" },
+      { text: "Обсужу это с остальными, чтобы никого не обидеть.", score: "social" },
+      { text: "Найду причину ошибки и предложу правильное решение.", score: "analytical" },
+      { text: "Исправлю свою часть и постараюсь не зависеть от других.", score: "independent" }
+    ]
+  },
+  {
+    category: "Характер",
+    text: "Как ты относишься к новым знакомствам?",
+    options: [
+      { text: "Мне легко первым подойти и начать разговор.", score: "social" },
+      { text: "Люблю знакомиться, но не всегда делаю первый шаг.", score: "balanced" },
+      { text: "Предпочитаю сначала узнать человека поближе.", score: "analytical" },
+      { text: "Мне комфортнее иметь небольшой круг близких людей.", score: "independent" }
+    ]
+  },
+  {
+    category: "Характер",
+    text: "Если кто-то обращается к тебе за помощью, как обычно поступаешь?",
+    options: [
+      { text: "Стараюсь быстро найти решение и помочь.", score: "leader" },
+      { text: "Внимательно выслушиваю и поддерживаю человека.", score: "social" },
+      { text: "Сначала разбираюсь в ситуации, чтобы дать полезный совет.", score: "analytical" },
+      { text: "Помогаю, если могу, но стараюсь сохранять свои планы.", score: "balanced" }
+    ]
+  },
+
+  // 14–20. КОНФЛИКТНОСТЬ
+
+  {
+    category: "Конфликтность",
+    text: "Друг не согласен с твоим мнением и начинает спорить. Как поступишь?",
+    options: [
+      { text: "Буду уверенно доказывать свою точку зрения.", style: "competing", level: 2 },
+      { text: "Постараюсь спокойно объяснить свою позицию и выслушать друга.", style: "collaborating", level: 0 },
+      { text: "Предложу найти вариант, который устроит обоих.", style: "compromising", level: 1 },
+      { text: "Не стану продолжать спор, чтобы не портить отношения.", style: "avoiding", level: 0 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Кто-то случайно занял место, которое ты хотел занять. Что сделаешь?",
+    options: [
+      { text: "Сразу скажу, что это место было занято мной.", style: "competing", level: 2 },
+      { text: "Спокойно объясню ситуацию и попробую договориться.", style: "collaborating", level: 0 },
+      { text: "Найду другое место, если это не принципиально.", style: "accommodating", level: 0 },
+      { text: "Промолчу, даже если мне это неприятно.", style: "avoiding", level: 1 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Во время групповой работы кто-то постоянно не выполняет свою часть. Твои действия?",
+    options: [
+      { text: "Прямо скажу человеку, что так продолжаться не может.", style: "competing", level: 2 },
+      { text: "Попробую выяснить причину и вместе решить проблему.", style: "collaborating", level: 0 },
+      { text: "Предложу перераспределить задачи между всеми.", style: "compromising", level: 1 },
+      { text: "Сделаю свою часть и постараюсь не вмешиваться.", style: "avoiding", level: 1 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Близкий человек сказал тебе что-то обидное. Как отреагируешь?",
+    options: [
+      { text: "Сразу отвечу и дам понять, что мне это не понравилось.", style: "competing", level: 2 },
+      { text: "Поговорю с ним и объясню, что меня задело.", style: "collaborating", level: 0 },
+      { text: "Постараюсь понять его и не буду раздувать ситуацию.", style: "accommodating", level: 0 },
+      { text: "Замкнусь и какое-то время не захочу общаться.", style: "avoiding", level: 1 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Вы с другом хотите провести выходной по-разному. Что предложишь?",
+    options: [
+      { text: "Буду настаивать на своём варианте.", style: "competing", level: 2 },
+      { text: "Обсудим оба варианта и выберем подходящий для двоих.", style: "collaborating", level: 0 },
+      { text: "Согласимся чередовать варианты или выберем что-то среднее.", style: "compromising", level: 1 },
+      { text: "Пусть друг выбирает, мне не так важно.", style: "accommodating", level: 0 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Незнакомый человек грубо обратился к тебе. Что будешь делать?",
+    options: [
+      { text: "Отвечу ему в таком же тоне.", style: "competing", level: 2 },
+      { text: "Спокойно попрошу разговаривать уважительно.", style: "collaborating", level: 1 },
+      { text: "Не стану обращать внимания и продолжу заниматься своими делами.", style: "avoiding", level: 0 },
+      { text: "Постараюсь сгладить ситуацию и не вступать в перепалку.", style: "accommodating", level: 0 }
+    ]
+  },
+  {
+    category: "Конфликтность",
+    text: "Если спор с человеком становится всё более напряжённым, что ты обычно делаешь?",
+    options: [
+      { text: "Продолжаю отстаивать свою позицию до конца.", style: "competing", level: 2 },
+      { text: "Предлагаю спокойно обсудить проблему и найти решение.", style: "collaborating", level: 0 },
+      { text: "Ищу компромисс, даже если придётся немного уступить.", style: "compromising", level: 1 },
+      { text: "Предпочитаю сделать паузу и вернуться к разговору позже.", style: "avoiding", level: 0 }
+    ]
+  }
+];
+
+const temperamentInfo = {
+  sanguine: {
+    name: "Сангвинический",
+    description: "Ты можешь легко включаться в общение, быстро адаптироваться к новым обстоятельствам и с интересом относиться к переменам.",
+    strengths: ["Общительность", "Оптимизм", "Гибкость"]
+  },
+  choleric: {
+    name: "Холерический",
+    description: "Для тебя могут быть характерны активность, решительность и желание быстро переходить от слов к действиям.",
+    strengths: ["Энергичность", "Инициативность", "Решительность"]
+  },
+  phlegmatic: {
+    name: "Флегматический",
+    description: "Ты можешь предпочитать спокойный темп, обдуманные решения и стабильность в повседневной жизни.",
+    strengths: ["Терпение", "Спокойствие", "Последовательность"]
+  },
+  melancholic: {
+    name: "Меланхолический",
+    description: "Ты можешь быть внимательным к деталям, глубоко обдумывать события и тонко замечать настроение окружающих.",
+    strengths: ["Внимательность", "Чувствительность", "Продуманность"]
+  }
+};
+
+const traitInfo = {
+  leader: {
+    name: "Инициативность",
+    description: "Тебе может нравиться проявлять инициативу, предлагать идеи и брать на себя ответственность."
+  },
+  social: {
+    name: "Общительность",
+    description: "Тебе может быть комфортно взаимодействовать с людьми, поддерживать разговор и помогать окружающим."
+  },
+  analytical: {
+    name: "Аналитичность",
+    description: "Ты склонен внимательно разбираться в ситуации, замечать детали и обдумывать возможные решения."
+  },
+  independent: {
+    name: "Самостоятельность",
+    description: "Тебе может нравиться самостоятельно принимать решения и рассчитывать на собственные силы."
+  },
+  balanced: {
+    name: "Уравновешенность",
+    description: "Ты стараешься учитывать обстоятельства, сохранять спокойствие и не торопиться с выводами."
+  }
+};
+
+const conflictStyles = {
+  competing: "Соперничество",
+  collaborating: "Сотрудничество",
+  compromising: "Компромисс",
+  avoiding: "Избегание",
+  accommodating: "Приспособление"
+};
+
+const temperamentNames = {
+  sanguine: "Сангвиник",
+  choleric: "Холерик",
+  phlegmatic: "Флегматик",
+  melancholic: "Меланхолик"
+};
+
+let currentQuestion = 0;
+let answers = new Array(questions.length).fill(null);
+
+function startTest() {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quizScreen").classList.remove("hidden");
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const question = questions[currentQuestion];
+
+  document.getElementById("questionCounter").textContent =
+    `Вопрос ${currentQuestion + 1} из ${questions.length}`;
+
+  document.getElementById("progressFill").style.width =
+    `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+  document.getElementById("questionCategory").textContent =
+    question.category.toUpperCase();
+
+  document.getElementById("questionText").textContent = question.text;
+
+  const answersBox = document.getElementById("answers");
+  answersBox.innerHTML = "";
+
+  question.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.className = "answer";
+
+    if (answers[currentQuestion] === index) {
+      button.classList.add("selected");
+    }
+
+    const letter = document.createElement("span");
+    letter.className = "answer-letter";
+    letter.textContent = ["А", "Б", "В", "Г"][index];
+
+    const text = document.createElement("span");
+    text.textContent = option.text;
+
+    button.appendChild(letter);
+    button.appendChild(text);
+
+    button.addEventListener("click", () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+
+    answersBox.appendChild(button);
+  });
+
+  document.getElementById("backBtn").disabled = currentQuestion === 0;
+  document.getElementById("backBtn").style.opacity =
+    currentQuestion === 0 ? "0.45" : "1";
+
+  const nextBtn = document.getElementById("nextBtn");
+  nextBtn.disabled = answers[currentQuestion] === null;
+  nextBtn.style.opacity = nextBtn.disabled ? "0.5" : "1";
+
+  nextBtn.textContent =
+    currentQuestion === questions.length - 1 ? "Узнать результат →" : "Далее →";
+}
+
+function nextQuestion() {
+  if (answers[currentQuestion] === null) return;
+
+  if (currentQuestion < questions.length - 1) {
+    currentQuestion++;
+    renderQuestion();
+  } else {
+    showResults();
+  }
+}
+
+function previousQuestion() {
+  if (currentQuestion > 0) {
+    currentQuestion--;
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  const temperamentScores = {
+    sanguine: 0,
+    choleric: 0,
+    phlegmatic: 0,
+    melancholic: 0
+  };
+
+  const traitScores = {
+    leader: 0,
+    social: 0,
+    analytical: 0,
+    independent: 0,
+    balanced: 0
+  };
+
+  const styleScores = {
+    competing: 0,
+    collaborating: 0,
+    compromising: 0,
+    avoiding: 0,
+    accommodating: 0
+  };
+
+  let conflictLevel = 0;
+  let conflictCount = 0;
+
+  questions.forEach((question, index) => {
+    const option = question.options[answers[index]];
+
+    if (question.category === "Темперамент") {
+      temperamentScores[option.score]++;
+    }
+
+    if (question.category === "Характер") {
+      traitScores[option.score]++;
+    }
+
+    if (question.category === "Конфликтность") {
+      styleScores[option.style]++;
+      conflictLevel += option.level;
+      conflictCount++;
+    }
+  });
+
+  const temperamentSorted = Object.entries(temperamentScores)
+    .sort((a, b) => b[1] - a[1]);
+
+  const firstTemperament = temperamentSorted[0];
+  const secondTemperament = temperamentSorted[1];
+
+  const firstName = temperamentNames[firstTemperament[0]];
+  const secondName = temperamentNames[secondTemperament[0]];
+
+  let temperamentTitle = firstName;
+
+  if (firstTemperament[1] - secondTemperament[1] <= 1) {
+    temperamentTitle = `${firstName} с чертами ${secondName.toLowerCase()}`;
+  }
+
+  const temperament = temperamentInfo[firstTemperament[0]];
+
+  const traitSorted = Object.entries(traitScores)
+    .sort((a, b) => b[1] - a[1]);
+
+  const mainTrait = traitInfo[traitSorted[0][0]];
+  const secondTrait = traitInfo[traitSorted[1][0]];
+
+  const averageConflict = conflictLevel / conflictCount;
+
+  let conflictTitle;
+  let conflictDescription;
+
+  if (averageConflict < 0.65) {
+    conflictTitle = "Низкая конфликтность";
+    conflictDescription = "Ты чаще стараешься спокойно решать разногласия, договариваться и не создавать лишнего напряжения.";
+  } else if (averageConflict < 1.35) {
+    conflictTitle = "Умеренная конфликтность";
+    conflictDescription = "Ты можешь отстаивать свою позицию, но во многих ситуациях готов искать общий язык и учитывать мнение других.";
+  } else {
+    conflictTitle = "Повышенная склонность к конфронтации";
+    conflictDescription = "В напряжённых ситуациях ты можешь активнее отстаивать свою позицию. Иногда полезно сделать паузу и выслушать другую сторону.";
+  }
+
+  const styleSorted = Object.entries(styleScores)
+    .sort((a, b) => b[1] - a[1]);
+
+  const mainStyle = conflictStyles[styleSorted[0][0]];
+
+  document.getElementById("quizScreen").classList.add("hidden");
+  document.getElementById("resultScreen").classList.remove("hidden");
+
+  document.getElementById("resultContent").innerHTML = `
+    <div class="result-section">
+      <div class="result-label">01 · ТВОЙ ТЕМПЕРАМЕНТ</div>
+      <h3>${temperamentTitle}</h3>
+      <p>${temperament.description}</p>
+      <div style="margin-top: 14px;">
+        ${temperament.strengths.map(item => `<span class="result-tag">${item}</span>`).join("")}
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-label">02 · ОСОБЕННОСТИ ХАРАКТЕРА</div>
+      <h3>${mainTrait.name}</h3>
+      <p>${mainTrait.description}</p>
+      <div style="margin-top: 15px;">
+        <strong style="font-size:14px;">Также проявляется:</strong>
+        <p style="margin-top:7px;">${secondTrait.name} — ${secondTrait.description}</p>
+      </div>
+    </div>
+
+    <div class="result-section">
+      <div class="result-label">03 · ПОВЕДЕНИЕ В КОНФЛИКТАХ</div>
+      <h3>${conflictTitle}</h3>
+      <p>${conflictDescription}</p>
+      <div style="margin-top: 15px;">
+        <strong style="font-size:14px;">Предпочитаемый стиль:</strong>
+        <p style="margin-top:7px;">${mainStyle}</p>
+      </div>
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function restartTest() {
+  currentQuestion = 0;
+  answers = new Array(questions.length).fill(null);
+
+  document.getElementById("resultScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
